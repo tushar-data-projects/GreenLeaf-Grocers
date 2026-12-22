@@ -49,3 +49,8 @@ Run automated tests using:
 
 ### Project Status
 Core application features implemented and 10 automated tests passing.
+## Research Paper
+
+Read the research paper for the project here:
+
+[GreenLeaf Grocers Research Paper (PDF)](GreenLeaf_Grocers_Research_Paper_Tushar_Pandey.pdf)
