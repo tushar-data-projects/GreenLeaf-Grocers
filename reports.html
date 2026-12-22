@@ -1,0 +1,117 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GreenLeaf Reports</title>
+</head>
+<body style="font-family: Arial; background-color: #f0f7f0; text-align: center;">
+
+    <h1 style="color: green;">GREENLEAF GROCERS</h1>
+    <h2>Reports & Analytics</h2>
+    <p>Monitor your business performance.</p>
+
+    <hr>
+
+    <h2>1. Daily Sales Report</h2>
+    <table border="1" cellpadding="10" style="margin: auto; background: white;">
+        <tr>
+            <th>Date</th>
+            <th>Total Bills</th>
+            <th>Revenue</th>
+        </tr>
+        {% for sale in daily_sales %}
+        <tr>
+            <td>{{ sale.sale_date }}</td>
+            <td>{{ sale.bill_count }}</td>
+            <td>₹{{ sale.revenue }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">No sales available</td></tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <h2>2. Monthly Sales Report</h2>
+    <table border="1" cellpadding="10" style="margin: auto; background: white;">
+        <tr>
+            <th>Month</th>
+            <th>Total Bills</th>
+            <th>Revenue</th>
+        </tr>
+        {% for sale in monthly_sales %}
+        <tr>
+            <td>{{ sale.month }}</td>
+            <td>{{ sale.bill_count }}</td>
+            <td>₹{{ sale.revenue }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">No sales available</td></tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <h2>3. Top Selling Products</h2>
+    <table border="1" cellpadding="10" style="margin: auto; background: white;">
+        <tr>
+            <th>Product</th>
+            <th>Quantity Sold</th>
+            <th>Revenue</th>
+        </tr>
+        {% for product in top_products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.quantity_sold }}</td>
+            <td>₹{{ product.revenue }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">No products sold yet</td></tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <h2>4. Low Stock Report</h2>
+    <table border="1" cellpadding="10" style="margin: auto; background: white;">
+        <tr>
+            <th>Product</th>
+            <th>Available Stock</th>
+            <th>Reorder Level</th>
+        </tr>
+        {% for product in low_stock %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.stock_qty }}</td>
+            <td>{{ product.reorder_level }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">No low stock products</td></tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <h2>5. Expiry Alert Report</h2>
+    <table border="1" cellpadding="10" style="margin: auto; background: white;">
+        <tr>
+            <th>Product</th>
+            <th>Expiry Date</th>
+        </tr>
+        {% for product in expiry_alerts %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.expiry_date }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="2">No upcoming expiry alerts</td></tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
+

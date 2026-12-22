@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GreenLeaf Products</title>
+</head>
+<body style="font-family: Arial; background-color: #f0f7f0; text-align: center;">
+
+    <h1 style="color: green;">GREENLEAF GROCERS</h1>
+    <h2>Product Management</h2>
+    <h3>Search Products</h3>
+
+    <form method="GET" action="/search">
+        <input type="text" name="keyword"
+               placeholder="Enter product name" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    <p>Products stored in the database</p>
+
+    <table border="1" cellpadding="10" style="margin: auto; background: white;">
+        <tr>
+            <th>ID</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price (₹)</th>
+            <th>Stock</th>
+            <th>Expiry Date</th><th>Action</th>
+        </tr>
+
+        {% for product in products %}
+        <tr>
+            <td>{{ product.product_id }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.category }}</td>
+            <td>{{ product.unit_price }}</td>
+            <td>{{ product.stock_qty }}</td>
+            <td>{{ product.expiry_date }}</td>
+    <td>
+    <a href="/update_product/{{ product.product_id }}">Update</a>
+
+    <form method="POST"
+          action="/delete_product/{{ product.product_id }}"
+          onsubmit="return confirm('Are you sure you want to delete this product?');"
+          style="display:inline;">
+        <button type="submit">Delete</button>
+    </form>
+</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

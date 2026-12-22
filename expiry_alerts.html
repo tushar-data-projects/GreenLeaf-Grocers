@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expiry Alerts - GreenLeaf Grocers</title>
+</head>
+
+<body style="font-family: Arial; background-color: #f0f7f0; text-align: center;">
+
+    <h1 style="color: green;">GREENLEAF GROCERS</h1>
+    <h2>Product Expiry Alerts</h2>
+    <p>Products expiring within the next 15 days</p>
+
+    {% if products %}
+
+    <table border="1" cellpadding="10" style="margin: auto; background: white;">
+        <tr>
+            <th>Product Name</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.expiry_date }}</td>
+            <td style="color: {{ product.warning_color }}; font-weight: bold;">{{ product.status }} ({{ product.days_left }} days left)</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+
+    <h3 style="color: green;">No products are expiring soon!</h3>
+
+    {% endif %}
+
+    <br>
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Product</title>
+</head>
+<body style="font-family: Arial; background-color: #f0f7f0; text-align: center;">
+
+    <h1 style="color: green;">GREENLEAF GROCERS</h1>
+    <h2>Add New Product</h2>
+
+    <form method="POST" action="/add_product">
+
+        <p>Product Name:</p>
+        <input type="text" name="name" required>
+
+        <p>Category:</p>
+        <input type="text" name="category" required>
+
+        <p>Unit Price (₹):</p>
+        <input type="number" name="price" step="0.01" min="0" required>
+
+        <p>Stock Quantity:</p>
+        <input type="number" name="stock" min="0" required>
+
+        <p>Reorder Level:</p>
+        <input type="number" name="reorder" min="0" required>
+
+        <p>Expiry Date:</p>
+        <input type="date" name="expiry">
+
+        <br><br>
+        <button type="submit">Save Product</button>
+
+    </form>
+
+    <br>
+    <a href="/products">Back to Products</a>
+
+</body>
+</html>

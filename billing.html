@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GreenLeaf Billing</title>
+</head>
+<body style="font-family: Arial; background-color: #f0f7f0; text-align: center;">
+
+    <h1 style="color: green;">GREENLEAF GROCERS</h1>
+    <h2>Billing Management</h2>
+
+    <form method="POST" action="/billing">
+
+        <h3>Select Products</h3>
+
+        {% for product in products %}
+        <div style="margin: 10px;">
+            <label>
+                {{ product.name }} -
+                ₹{{ product.unit_price }}
+                (Stock: {{ product.stock_qty }})
+
+                Quantity:
+                <input type="number"
+                       name="quantity_{{ product.product_id }}"
+                       min="0"
+                       max="{{ product.stock_qty }}"
+                       value="0">
+            </label>
+        </div>
+        {% endfor %}
+
+        <h3>Discount (%)</h3>
+        <input type="number" name="discount"
+               min="0" max="100" value="0">
+
+        <br><br>
+        <button type="submit">Generate Bill</button>
+
+    </form>
+
+    {% if bill %}
+    <hr style="width: 60%;">
+
+    <h2>Customer Bill</h2>
+
+    <h3>GREENLEAF GROCERS</h3>
+    <p>Bill Number: {{ bill.sale_id }}</p>
+
+    <table border="1" cellpadding="10"
+           style="margin: auto; background: white;">
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Amount</th>
+        </tr>
+
+        {% for item in bill["items"] %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>₹{{ item.amount }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Subtotal: ₹{{ bill.total }}</h3>
+    <h3>Discount: ₹{{ bill.discount }}</h3>
+    <h2 style="color: green;">
+        Final Total: ₹{{ bill.final_total }}
+    </h2>
+
+    <h3>Thank You! Visit Again!</h3>
+
+    <button onclick="window.print()">
+        Print Bill
+    </button>
+
+    {% endif %}
+
+    <br>
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
